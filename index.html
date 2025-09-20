@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Eras Comparison</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+        
+        .era-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .era-cell:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .reason-text {
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .image-container {
+            width: 200px;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 10px auto;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        /* Animation Classes */
+        .hue-shift {
+            animation: hueShift 2s infinite alternate ease-in-out;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate ease-in-out;
+        }
+        
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glow {
+            0% { 
+                box-shadow: 0 0 5px #ff6b6b;
+                filter: brightness(1) saturate(1);
+            }
+            50% { 
+                box-shadow: 0 0 20px #ff6b6b, 0 0 30px #ffa500;
+                filter: brightness(1.2) saturate(1.3);
+            }
+            100% { 
+                box-shadow: 0 0 5px #ff6b6b;
+                filter: brightness(1) saturate(1);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 12px;
+            }
+            
+            .image-container {
+                width: 150px;
+                height: 120px;
+            }
+        }
+        
+        /* Voice Simulation */
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Relasyon Eras Comparison</h1>
+            <p>Bakit Gusto Ko Na Sa Open Relationship?</p>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Era</th>
+                        <th>Mga Rason Bakit Hindi Gusto</th>
+                        <th>Gusto Ko Ng Open Relationship Dahil...</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="era-cell" data-era="monogamy">
+                            <strong>Monogamy Era</strong>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/monogamy/200/150.jpg" alt="Monogamy Image">
+                            </div>
+                        </td>
+                        <td class="reason-text">
+                            - Lahat ng pagmamahal ay nakatali sa isa lamang<br>
+                            - Limitado ang pagpipilian ng kasintahan<br>
+                            - Mayroong pakiramdam ng pagkabigla at pagkabigo kapag nabigo ang partner
+                        </td>
+                        <td class="reason-text">
+                            - Gusto ko ng mas malawak na pagpipilian<br>
+                            - Ayaw kong limitahan ang sariling pagmamahal<br>
+                            - Mas ligtas na mayroon kang ibang opsyon kung sakaling magkaproblema
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="era-cell" data-era="bigamy">
+                            <strong>Bigamy Era</strong>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/bigamy/200/150.jpg" alt="Bigamy Image">
+                            </div>
+                        </td>
+                        <td class="reason-text">
+                            - Legal na bawal at mapanganib<br>
+                            - Nagdudulot ng komplikadong sitwasyon<br>
+                            - Walang transparency sa mga relasyon
+                        </td>
+                        <td class="reason-text">
+                            - Gusto ko ng transparent na relasyon<br>
+                            - Ayaw kong magkaroon ng lihim na relasyon<br>
+                            - Mas gusto ko ng bukas na komunikasyon sa lahat ng kasintahan
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="era-cell" data-era="ex">
+                            <strong>Ex Era</strong>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/exrelationships/200/150.jpg" alt="Ex Relationships Image">
+                            </div>
+                        </td>
+                        <td class="reason-text">
+                            - Nakakainis na paulit-ulit na problema<br>
+                            - Nagdudulot ng emosyonal na pinsala<br>
+                            - Hindi na nakakatuwa ang paulit-ulit na pagbabago
+                        </td>
+                        <td class="reason-text">
+                            - Gusto ko ng bagong karanasan<br>
+                            - Ayaw kong umuulit ng nakaraang mga pagkakamali<br>
+                            - Mas gusto ko ng mga bagong oportunidad na walang emosyonal na baggage
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="era-cell" data-era="open">
+                            <strong>Open Relationship Era</strong>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/openrelationship/200/150.jpg" alt="Open Relationship Image">
+                            </div>
+                        </td>
+                        <td class="reason-text">
+                            - Walang limitasyon sa pagmamahal<br>
+                            - Libreng pagpipilian ng kasintahan<br>
+                            - Transparent at bukas na komunikasyon
+                        </td>
+                        <td class="reason-text">
+                            - Gusto ko ng kalayaan sa pagmamahal<br>
+                            - Ayaw kong limitahan ang sariling pag-unlad<br>
+                            - Mas ligtas na mayroon kang backup na kasintahan
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="voice-indicator">
+        🎤 AI Voices Active - Click cells to hear thoughts
+    </div>
+
+    <script>
+        // Audio context for sound effects (simulated)
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Create simple oscillator for sound effect
+        function playSound(frequency = 440, duration = 0.1) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+        
+        // Text-to-speech simulation using Web Speech API
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+        
+        // Add click event listeners to era cells
+        document.querySelectorAll('.era-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const era = this.getAttribute('data-era');
+                
+                // Play sound effect
+                playSound(300 + Math.random() * 200, 0.2);
+                
+                // Apply animations
+                const imageContainer = this.querySelector('.image-container');
+                const image = imageContainer.querySelector('img');
+                
+                // Remove existing animation classes
+                image.classList.remove('hue-shift', 'glow-effect');
+                
+                // Add new animation classes
+                setTimeout(() => {
+                    image.classList.add('hue-shift', 'glow-effect');
+                }, 50);
+                
+                // Get text content for speaking
+                const reasonText = this.closest('tr').querySelector('.reason-text').textContent;
+                
+                // Speak the text after a short delay
+                setTimeout(() => {
+                    speakText(reasonText.substring(0, 150)); // Limit to first 150 characters
+                    
+                    // Continue speaking remaining text
+                    setTimeout(() => {
+                        speakText(reasonText.substring(150));
+                    }, 3000);
+                }, 500);
+                
+                // Change image source
+                const currentSrc = image.src;
+                const seeds = ['monogamy', 'bigamy', 'exrelationships', 'openrelationship'];
+                const currentIndex = seeds.indexOf(era);
+                const nextIndex = (currentIndex + 1) % seeds.length;
+                
+                image.style.opacity = '0';
+                setTimeout(() => {
+                    image.src = `https://picsum.photos/seed/${seeds[nextIndex]}/200/150.jpg`;
+                    image.style.opacity = '1';
+                }, 300);
+            });
+        });
+        
+        // Initial welcome message
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                speakText("Welcome to the Relasyon Eras Comparison! Click on any era cell to hear my thoughts.");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
